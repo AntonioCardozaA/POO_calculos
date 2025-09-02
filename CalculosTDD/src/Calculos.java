@@ -32,7 +32,15 @@ public class Calculos {
      * @return cantidad de vocales
      */
     int vocales(String texto) {
-        throw new UnsupportedOperationException("En construcción.");
+        int contador = 0;
+        String vocales = "aeiouAEIOU";
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (vocales.indexOf(c) != -1) {
+                contador++;
+            }
+        }
+        return contador;
     }
 
     /**
@@ -43,8 +51,15 @@ public class Calculos {
      * @param texto
      * @return texto invertida
      */
-    String invertir(String texto) {
-        throw new UnsupportedOperationException("En construcción.");
+    String[] palabras = texto.split(" ");
+        StringBuilder resultado = new StringBuilder();
+
+        for (String palabra : palabras) {
+            StringBuilder palabraInvertida = new StringBuilder(palabra);
+            resultado.append(palabraInvertida.reverse().toString()).append(" ");
+        }
+
+        return resultado.toString().trim();
     }
 
 }
